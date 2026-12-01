@@ -101,7 +101,7 @@ export function StatsSummary({
       {stats.map((stat) => (
         <motion.div key={stat.label} variants={cardVariants}>
           <Card data-testid={stat.testId} className="journal-stat">
-            <div className="stat-heading">
+            <div>
               <div className="stat-label">{stat.label}</div>
               {stat.detail && <div className="stat-detail">{stat.detail}</div>}
             </div>
@@ -114,7 +114,7 @@ export function StatsSummary({
               width={320}
               height={248}
               alt=""
-              sizes="(max-width: 420px) 64px, (max-width: 767px) 100px, (max-width: 1024px) 80px, 100px"
+              sizes="(max-width: 370px) 104px, (max-width: 420px) 124px, 144px"
             />
           </Card>
         </motion.div>
