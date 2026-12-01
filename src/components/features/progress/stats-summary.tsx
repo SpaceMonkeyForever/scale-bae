@@ -60,7 +60,7 @@ export function StatsSummary({
       label: "Latest weigh-in",
       detail: latestRecordedAt && <time dateTime={latestRecordedAt}>{formatDate(new Date(latestRecordedAt))}</time>,
       value: currentWeight ? `${currentWeight.toFixed(1)} ${unit}` : "-",
-      image: "/unicorns/scales.png",
+      image: "/unicorns/stats/scales.webp",
       testId: "current-weight",
     },
     {
@@ -69,14 +69,14 @@ export function StatsSummary({
         ? <>vs. {formatWeight(previousWeight, unit)} on <time dateTime={previousRecordedAt}>{formatDate(new Date(previousRecordedAt))}</time></>
         : totalEntries === 1 && "Log another weigh-in to compare",
       value: change !== undefined ? `${change > 0 ? "+" : ""}${formatWeight(change, unit)}` : "—",
-      image: "/unicorns/chart.png",
+      image: "/unicorns/stats/chart.webp",
       color: change !== undefined ? (change < 0 ? "text-mint-500" : "text-bae-600") : undefined,
       testId: "total-change",
     },
     {
       label: "Entries",
       value: totalEntries.toString(),
-      image: "/unicorns/note.png",
+      image: "/unicorns/stats/note.webp",
       testId: "total-entries",
     },
     {
@@ -85,7 +85,7 @@ export function StatsSummary({
         goalProgress !== null
           ? `${Math.min(100, Math.max(0, goalProgress)).toFixed(0)}%`
           : "-",
-      image: "/unicorns/goal.png",
+      image: "/unicorns/stats/goal.webp",
       testId: "goal-progress",
     },
   ];
@@ -101,14 +101,21 @@ export function StatsSummary({
       {stats.map((stat) => (
         <motion.div key={stat.label} variants={cardVariants}>
           <Card data-testid={stat.testId} className="journal-stat">
-            <Image src={stat.image} width={86} height={86} alt="" sizes="68px" />
-            <div>
+            <div className="stat-heading">
               <div className="stat-label">{stat.label}</div>
               {stat.detail && <div className="stat-detail">{stat.detail}</div>}
             </div>
             <div className={cn("stat-value", stat.color)}>
               {stat.value}
             </div>
+            <Image
+              className="stat-illustration"
+              src={stat.image}
+              width={320}
+              height={248}
+              alt=""
+              sizes="(max-width: 420px) 64px, (max-width: 767px) 100px, (max-width: 1024px) 80px, 100px"
+            />
           </Card>
         </motion.div>
       ))}

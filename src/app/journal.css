@@ -191,15 +191,19 @@
 .scan-photo span { position: absolute; inset: 0 0 auto; height: 18%; background: linear-gradient(transparent, #e9d1ffb3); border-bottom: 2px solid white; }
 .progress-layout { max-width: 65rem; margin: auto; }
 .journal-stat {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 8rem; height: 100%; padding: 1.05rem;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(40%, 6.25rem);
+  grid-template-rows: 1fr auto;
+  gap: .2rem .375rem;
+  align-items: center;
+  min-height: 8rem; height: 100%; padding: clamp(.7rem, 1.6vw, 1.05rem);
   background: linear-gradient(140deg, #fffdfb 40%, #f5ecf8);
 }
-.journal-stat img { position: absolute; right: .45rem; top: .25rem; width: 3.8rem; height: 3.8rem; object-fit: contain; z-index: -1; }
-.stat-label { font-size: .85rem; color: #62566e; font-weight: 550; max-width: calc(100% - 3rem); }
-.stat-detail { max-width: calc(100% - 2.5rem); font-size: .75rem; color: #62566e; line-height: 1.35; margin-top: .15rem; }
-.stat-value { font-size: clamp(1.4rem, 2.4vw, 2.15rem); letter-spacing: -.055em; font-weight: 640; font-variant-numeric: tabular-nums; }
+.stat-heading { grid-column: 1 / -1; align-self: start; }
+.stat-illustration { width: 100%; height: auto; }
+.stat-label { font-size: .85rem; color: #62566e; font-weight: 550; }
+.stat-detail { font-size: .75rem; color: #62566e; line-height: 1.35; margin-top: .15rem; }
+.stat-value { font-size: clamp(1.3rem, 2.4vw, 2.15rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 640; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .journal-stat .text-mint-500 { color: #28735b; }
 .progress-cover { position: relative; }
 .journal-cover--progress { padding: 2.1rem 2.5rem 4.75rem; min-height: 14rem; }
@@ -282,8 +286,8 @@
   .journal-language { max-width: 8.5rem; min-height: 44px; }
 }
 @media (max-width: 370px) {
-  .journal-stat { padding: .8rem; }
-  .journal-stat img { width: 2.8rem; height: 2.8rem; }
+  .journal-stat { padding-inline: .625rem; column-gap: .25rem; }
+  .stat-value { font-size: 1.175rem; }
   .progress-layout .grid { min-width: 0; }
   .progress-layout .grid > * { min-width: 0; }
 }
